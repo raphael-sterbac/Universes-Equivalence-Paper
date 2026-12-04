@@ -37,7 +37,7 @@ We have four sorts: contexts, substitutions, types, and elements.
 
     \vspace{1em}
 
-    which satisfies the following equations (we omit the contexts for the sake of simplicity) :
+    which satisfy the following equations (we omit the contexts for the sake of simplicity) :
 
     \begin{minipage}{0.40\linewidth}
         \centering
@@ -60,7 +60,7 @@ Substitutions are acting on types and elements, in the sense of the following de
     \Gamma : \ctx, \Delta : \ctx, A : \Type(\Gamma), \sigma : \Delta \rightarrow \Gamma, a: \Elem(\Gamma,A) &\vdashG a \sigma : \Elem(\Delta, A\sigma)
     \end{align*}
 
-    Satisfying the following equations:
+    satisfying the following equations:
 
     \begin{minipage}{0.20\linewidth}
         $A \; \Id = A$
@@ -80,8 +80,6 @@ Substitutions are acting on types and elements, in the sense of the following de
 
 \end{definition}
 
-We also need context extension, in the sense of the following.
-
 \begin{definition}[Projections]
     \ThyGAT has the following operations:
     \begin{align*}
@@ -91,7 +89,7 @@ We also need context extension, in the sense of the following.
         \Gamma : \ctx, A : \Type(\Gamma) &\vdashG \q_{\Gamma,A} : \Elem(\Gamma.A, A\p_{\Gamma,A})
     \end{align*}
 
-    Satisfying the following equations:
+    satisfying the following equations:
     
     \begin{minipage}{0.20\linewidth}
         $\p(\sigma,a) = \sigma$
@@ -191,7 +189,7 @@ This fully explicit syntax is the usual way to present type theory with cumulati
     \end{minipage}
 \end{definition}
 
-It is important to note that those equations have been carefully chosen so that this presentation is equivalent to the \textit{implicit} Russell universes. In fact, those naturality and functoriality equations are already well-known and already appear in the work of \citet{assaf, thire}, where they are described as requiring \textit{`full reflection''}. This presentation is intrinsically typed \cite{CWF-CCD,QIIT}, but in the following we will work with the corresponding extrinsic system, which is defined as a deductive system over raw terms. 
+It is important to note that those equations have been carefully chosen so that this presentation is equivalent to the \textit{implicit} Russell universes. In fact, those naturality and functoriality equations are already well-known and appear in the work of \citet{assaf, thire}, where they are described as requiring \textit{`full reflection''}. This presentation is intrinsically typed \cite{CWF-CCD,QIIT}, but in the following we will work with the corresponding extrinsic system, which is defined as a deductive system over raw terms. 
 
 \subsection{Injectivity and no-confusion}
 
@@ -205,7 +203,7 @@ In \citet{definitional-inv}, terms are interpreted in a Scott Domain $D$, and un
     \item \textit{Universe injectivity and no-confusion.} Because the codes $\U_n$ and $\Pi(a,b)$ are already distinct in the domain, soundness of the model in the constant bottom environment directly gives \zcref{univ-inj} and \zcref{no-confusion}.
 \end{itemize}
 Finally, to prove $\Pi$-injectivity in open contexts, we use the same proof technique using logical relations as in \citet[Section 2.6]{definitional-inv}. 
-This gives the following theorems, that we will use extensively throughout the paper.
+This gives the following theorems, which we will use extensively throughout the paper.
 
 \begin{theorem}[\agdalink{https://github.com/coquand/domain-semantics/blob/main/ERT/PiInjectivityR.agda} Injectivity of dependent product]\label{Pi-inj}
     The dependent product is injective in \ThyGAT: if $\Gamma \vdashG \Pi(A,B) = \Pi(A',B')$, then $\Gamma \vdashG A = A'$ and $\Gamma.A \vdashG B = B'$.
