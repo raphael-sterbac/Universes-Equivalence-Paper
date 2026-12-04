@@ -24,12 +24,15 @@
 
 \acknowledgements{The authors are grateful to Meven Lennon-Bertrand and Thiago Felicissimo for their useful feedback on the first drafts of this work, and on the mechanized proof.}
 
+
 \category{} %optional, e.g. invited paper
 
 \relatedversion{} %optional, e.g. full version hosted on arXiv, HAL, or other respository/website
 %\relatedversiondetails[linktext={opt. text shown instead of the URL}, cite=DBLP:books/mk/GrayR93]{Classification (e.g. Full Version, Extended Version, Previous Version}{URL to related version} %linktext and cite are optional
 
-%\supplement{}%optional, e.g. related research data, source code, ... hosted on a repository like zenodo, figshare, GitHub, ...
+\supplement{Formalisations in Rocq, Agda and Unit \cite{Formalisation,auto-formalisation,unit-formalisation}}
+
+%optional, e.g. related research data, source code, ... hosted on a repository like zenodo, figshare, GitHub, ...
 %\supplementdetails[linktext={opt. text shown instead of the URL}, cite=DBLP:books/mk/GrayR93, subcategory={Description, Subcategory}, swhid={Software Heritage Identifier}]{General Classification (e.g. Software, Dataset, Model, ...)}{URL to related version} %linktext, cite, and subcategory are optional
 
 %\funding{(Optional) general funding statement \dots}%optional, to capture a funding statement, which applies to all authors. Please enter author specific funding statements as fifth argument of the \author macro.
@@ -145,6 +148,7 @@
 \newcommand{\ThyRussell}{\textcolor{color-Russell}{\textbf{$\mathcal{T}_\text{Russell}$}}\xspace}
 \newcommand{\ThyPTS}{\textcolor{color-PTS}{\textbf{$\mathcal{T}_\text{PTS}$}}\xspace}
 \newcommand{\ThyE}{\textbf{$\mathcal{T}_\text{E}$}\xspace}
+\newcommand{\ThyBCDE}{\textbf{$\mathcal{T}_\text{BCDE}$}\xspace}
 
 \newcommand{\vdashG}{\mathrel{\textcolor{color-GAT}{\vdash_{\textbf{\tiny G}}}}}
 \newcommand{\vdashT}{\mathrel{\textcolor{color-Tarski}{\vdash_{\textbf{\tiny T}}}}}
@@ -235,6 +239,10 @@
     We present a modular and elementary proof for the equivalence of different
     presentations of type theory, notably relating Russell and Tarski presentations of cumulative universe hierarchies. More generally, we relate the generalised algebraic and pure type system formulations of the syntax, bridging the gap between the type theory used to prove metatheoretical results, and the one used in practical proof systems. Our work extends initiality results to implicit presentations of type theory.
 \end{abstract}
+
+{\small
+\par\addvspace{0.5\baselineskip}%
+{\noindent \sffamily\bfseries\color{darkgray}Use of Artificial Intelligence} All definitions, proofs, and results of this paper were conceived by the authors, and the paper has been completely human-written. During the research process, we used Claude to develop a formalisation of the paper in Agda \cite{auto-formalisation} and Unit \cite{unit-formalisation, Coquand2026Unit}. This notably helped us detect a mistake in \zcref{sectionT2T2'}, and verify sections \zcref{extension} and \zcref{sec:semantics}. The formalisation was audited by the authors to ensure faithfulness and the absence of postulates.}
 
 \input{sections/introduction}
 \input{sections/GAT}

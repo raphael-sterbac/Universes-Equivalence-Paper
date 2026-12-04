@@ -1,4 +1,4 @@
-\section{A Zoo of Equivalences}
+\section{A Zoo of Equivalences}\label{sec:zoo-eq}
 \subsection{Explicit and implicit substitutions (\ThyGAT and \ThyTarski)}\label{sectionT0T1}
 
 We now show that \ThyGAT{} and \ThyTarski{} are equivalent, relating the explicit substitution calculus to the presentation where substitution is a meta-operation.
@@ -7,7 +7,7 @@ We now show that \ThyGAT{} and \ThyTarski{} are equivalent, relating the explici
     If $\Gamma \vdashT J$ and $\Delta \vdashT \alpha : \Gamma$, then $\Delta \vdashT J[\alpha]$. Moreover, if $\Delta \vdashT \alpha = \alpha' : \Gamma$, then $\Gamma \vdashT A\;\type$ implies $\Delta \vdashT A[\alpha] = A[\alpha']$ and $\Gamma \vdashT a : A$ implies $\Delta \vdashT a[\alpha] = a[\alpha'] : A[\alpha]$.
 \end{lemma}
 
-\begin{theorem}[Soundness of $\eraseT{\cdot}$]
+\begin{theorem}[Correctness of $\eraseT{\cdot}$]
     If $\Gamma \vdashG J$ in \ThyGAT{}, then $\eraseT{\Gamma} \vdashT \eraseT{J}$ in \ThyTarski{}.
 \end{theorem}
 \begin{proof}

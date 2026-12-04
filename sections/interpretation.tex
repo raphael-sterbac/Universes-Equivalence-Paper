@@ -1,8 +1,8 @@
 \section{Semantics and Initiality for implicit syntax}\label{sec:semantics}
 
-We now show how the syntactic equivalences of Sections~\ref{sectionT0T1}--\ref{sectionT2T2'} allow us to interpret the implicit presentation \ThyPTS{} in semantic models of type theory, and to extend initiality.
+We now show how the syntactic equivalences of section \zcref{sec:zoo-eq} allow us to interpret the implicit presentation \ThyPTS{} in semantic models of type theory, and to extend initiality.
 
-While we used the usual presentation with pairing $(\sigma, a)$ for \ThyGAT, giving interpretation in models is simpler using substitutions à la Ehrhard \cite{Ehrhard1988}. We define a variant \ThyE{} of \ThyGAT{} with operations $\cdot^+$ and $[\cdot]$:
+While we used the usual presentation with pairing $(\sigma, a)$ for \ThyGAT, giving interpretation in models is simpler using substitutions à la Ehrhard \cite{Ehrhard1988}. Thus, we define a variant \ThyE{} of \ThyGAT{} with operations $\cdot^+$ and $[\cdot]$:
 
 \begin{definition}[Ehrhard's substitutions]
     The theory \ThyE{} is obtained from \ThyGAT{} by replacing pairing $(\cdot,\cdot)$ with operations $\cdot^+$ and $[\cdot]$:
@@ -39,7 +39,7 @@ Any derivation is finite and only refers to a finite number of universe levels. 
     A \emph{model of level $N$} is a category with families in Ehrhard's presentation, equipped with dependent products and a cumulative Tarski hierarchy $\U_0, \dots, \U_N$ with decoding $T_n$, codes $\Pi^n, \U_m^n$, and lifts $t_m^n$.
 \end{definition}
 
-We can define an interpretation for expressions of \ThyE{} in a given model $\mathcal{M}$ \cite{Hofmann1997, CWF-CCD, noteGAT}. We can prove soundness for this interpretation by induction, which composes with our equivalences ($\ThyPTS \simeq \ThyRussell \simeq \ThyTarski \simeq \ThyGAT \simeq \ThyE$) to give the following interpretation result.
+We can define an interpretation for expressions of \ThyE{} in a given model $\mathcal{M}$ \cite{Hofmann1997, CWF-CCD, noteGAT}. We can prove soundness for this interpretation by induction, which composes with our equivalences ($\ThyPTS \simeq \ThyRussell \simeq \ThyTarski \simeq \ThyGAT \simeq \ThyE$) to give the following  result.
 
 \begin{theorem}[Semantics of \ThyPTS{}]\label{thm:russell-semantics}
     For every model $\mathcal{M}$ of level $N \in \bN$, every derivable judgment of \ThyPTS{} bounded by level $N$ has a unique denotation in $\mathcal{M}$ via \ThyE{}, independently of the choice of lift, and such that convertible contexts, types, and terms have equal denotations.
@@ -57,7 +57,7 @@ A morphism of models consists of maps on contexts, substitutions, types, and ter
     Existence is obtained by interpreting representatives, and soundness guarantees that it does not depend on this choice. For uniqueness, an induction shows that two morphisms $\mathcal{I}_N \to \mathcal{M}$ agree on the class of every derivable context, type, term, and substitution.
 \end{proof}
 
-This means that through our equivalences, the elements of $\mathcal{I}_N$ correspond bijectively to derivable judgments of \ThyPTS{} modulo conversion. In the auto-formalisation, we instantiated \zcref{thm:russell-semantics} in three concrete models.
+This means that through our equivalences, the elements of $\mathcal{I}_N$ correspond bijectively to derivable judgments of \ThyPTS{} modulo conversion. In the formalisation \cite{unit-formalisation}, we instantiated \zcref{thm:russell-semantics} in three concrete models.
 \begin{itemize}
     \item \emph{Iterative sets.} Following \cite{Gylterud2018, aczel}, we interpret types as families of iterative sets and $\U_n$ is the set $V_n$ of iterative sets at meta-level $n$. Here the universe lift $V_m \to V_n$ is not the identity. This illustrates that it is crucial to interpret from a theory with Tarski universes, as a direct interpretation of \ThyPTS{} would otherwise have to choose lifts and prove coherence.
     \item \emph{Univalent posets.} For $N=0$, we give an interpretation in the category with families of fibrant types on finite posets \cite{Coquand2026Unit} (with fibrations given by relative contractibility), equipped with one universe $\U_0$ closed under $\Pi$ with strict decoding $T(\ulcorner A \urcorner) = A$, natural in substitutions.
